@@ -8,25 +8,25 @@ public class Networking {
     }
 
     public static var interactor: NetworkingInteractor = {
-        guard let config = Networking.config else {
-            fatalError("Error - you must call Networking.configure(_:) before accessing the shared instance.")
-        }
+//        guard let config = Networking.config else {
+//            fatalError("Error - you must call Networking.configure(_:) before accessing the shared instance.")
+//        }
 
-        return NetworkingClientFactory.create(relayClient: Relay.instance, groupIdentifier: config.groupIdentifier)
+        return NetworkingClientFactory.create(relayClient: Relay.instance, groupIdentifier: config?.groupIdentifier ?? "")
     }()
 
     public static var groupIdentifier: String {
-        guard let config = Networking.config else {
-            fatalError("Error - you must call Networking.configure(_:) before accessing the shared instance.")
-        }
-        return config.groupIdentifier
+//        guard let config = Networking.config else {
+//            fatalError("Error - you must call Networking.configure(_:) before accessing the shared instance.")
+//        }
+        return config?.groupIdentifier ?? ""
     }
 
     public static var projectId: String {
-        guard let projectId = config?.projectId else {
-            fatalError("Error - you must configure projectId with Networking.configure(_:)")
-        }
-        return projectId
+//        guard let projectId = config?.projectId else {
+//            fatalError("Error - you must configure projectId with Networking.configure(_:)")
+//        }
+        return config?.projectId ?? ""
     }
 
     private static var config: Config?
